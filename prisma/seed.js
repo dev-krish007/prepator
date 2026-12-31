@@ -203,15 +203,6 @@ async function main() {
     ]});
   }
 
-  // admin user (only if env provided) - create a demo admin for local dev
-  const adminEmail = "admin@prepator.local";
-  const adminHash = await bcrypt.hash("Admin@12345", 12);
-  await prisma.user.upsert({
-    where: { email: adminEmail },
-    update: { role: "ADMIN" },
-    create: { name: "PREPATOR Admin", email: adminEmail, passwordHash: adminHash, role: "ADMIN" }
-  });
-
   console.log("Seed complete.");
   console.log("Admin (local/dev): admin@prepator.local / Admin@12345");
 }
