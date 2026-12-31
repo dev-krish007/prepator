@@ -1,26 +1,69 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0a0b0f;
+  --bg-elevated: #12141a;
+  --bg-elevated-2: #181b22;
+  --bg-muted: #0f1116;
+  --fg: #f5f7fb;
+  --fg-muted: #a6adbb;
+  --fg-subtle: #7d8595;
+  --border: #242833;
+  --border-strong: #343a48;
+  --accent: #7c8cff;
+  --accent-2: #9ae6b4;
+  --accent-warm: #f0c27a;
+  --danger: #ff7b8a;
+  --success: #6ee7a8;
+  --ring: #8a96ff;
+  --shadow: 0 10px 40px rgba(0,0,0,0.35);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-muted: var(--bg-muted);
+  --color-card: var(--bg-elevated);
+  --color-card-2: var(--bg-elevated-2);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { border-color: var(--border); }
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+::selection { background: rgba(124,140,255,0.28); color: white; }
+a { color: inherit; text-decoration: none; }
+
+/* subtle background */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.glow {
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 30%), rgba(124,140,255,0.16), transparent 40%);
+}
+.text-balance { text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
